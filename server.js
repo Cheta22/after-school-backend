@@ -189,6 +189,8 @@ app.post('/orders', async (req, res) => {
 
         const result = await ordersCollection.insertOne(order)
 
+        console.log('Order inserted:', result.insertedId)
+
         res.status(201).json({
             message: 'Order saved successfully!',
             orderId: result.insertedId,
