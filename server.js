@@ -34,13 +34,12 @@ app.use((req, res, next) => {
 
 
 app.get('/', (req, res) => {
-  res.send('After School Backend is running!')
+  res.send('After School Backend is running')
 })
 
 app.get('/lessons', async (req, res) => {
   try {
     const lessons = await lessonsCollection.find({}).toArray()
-    console.log(lessons)
     res.json(lessons)
   } catch (error) {
     console.error('Error retrieving lessons:', error)
@@ -134,6 +133,7 @@ const lessons = await lessonsCollection.find({
 })
 
 
+
 app.put('/lessons/:id', async (req, res) => {
     try {
         const lessonId = Number(req.params.id)
@@ -182,6 +182,7 @@ if (!allowedAttributes.includes(attribute)) {
     }
 })
 
+
 app.post('/orders', async (req, res) => {
     try {
         const order = req.body
@@ -203,6 +204,7 @@ app.post('/orders', async (req, res) => {
         })
     }
 })
+
 
 
 app.get('/enrolment/:lessonid', async (req, res) => {
@@ -237,7 +239,6 @@ app.get('/enrolment/:lessonid', async (req, res) => {
         })
     }
 })
-
 
 
 async function startServer() {
@@ -285,7 +286,7 @@ if (teachersCount === 0) {
   }
 
 
-// Assign teachers to existing lessons
+
 
 await lessonsCollection.updateMany(
   { id: { $in: [1001, 1003] } },
@@ -312,7 +313,7 @@ await lessonsCollection.updateMany(
   { $set: { teacherId: 5 } }
 )
 
-console.log('Teachers assigned to lessons.')
+
 
 }
 
