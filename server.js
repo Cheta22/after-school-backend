@@ -143,7 +143,8 @@ app.put('/lessons/:id', async (req, res) => {
        'subject',
        'location',
        'price',
-       'spaces'
+       'spaces',
+       'teacherId'
      ]
 
 if (!allowedAttributes.includes(attribute)) {
@@ -189,7 +190,6 @@ app.post('/orders', async (req, res) => {
 
         const result = await ordersCollection.insertOne(order)
 
-        console.log('Order inserted:', result.insertedId)
 
         res.status(201).json({
             message: 'Order saved successfully!',
